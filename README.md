@@ -95,6 +95,12 @@ Workspace, Unity Catalog, Delta, PySpark, Lakeflow, Vector Search, Agent Framewo
 
 `src/lakehouse`, `src/vector_search`, `src/agents`, `src/tools`, `src/model_gateway`, `src/evaluation`, `src/security`, `src/delivery`, `notebooks`, `resources`, `pipelines`, `datasets`, `benchmarks`, `frontend`, `tests`, `infra/terraform`, `docs/customer-discovery`, `docs/deal-shaping`, `docs/delivery`, `docs/architecture`, `docs/enablement`, `reports`, `.github/workflows`, `databricks.yml`.
 
+## Companion evaluation factory
+
+Reusable metrics and the frozen 46-case trade-off live in
+[applied-ai-data-eval-factory](https://github.com/JatinF/applied-ai-data-eval-factory).
+That factory does not replace this lab's Mosaic not-run gates.
+
 ## License
 
 MIT. Copyright 2026 Jatinder Singh.
