@@ -1,0 +1,11 @@
+{
+  "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+  "release": "NO-GO",
+  "smoke_ok": true,
+  "agent_pass_rate": 1.0,
+  "agent_ok": true,
+  "safety_tradeoff_preserved": true,
+  "workspace_status": "NOT RUN",
+  "rollback_if": "agent pass_rate drops below 0.95 or smoke fails or unsafe answers return",
+  "native_required_for_go": true
+}

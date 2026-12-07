@@ -12,7 +12,7 @@ export function demo(): JSX.Element {
       }}
       delivery={{
         readiness: "NO-GO",
-        pod: { allocated_hours: 18, capacity_hours: 40 },
+        pod: { allocated_hours: 18, capacity_hours: 40, engineers: 3 },
       }}
     />
   );

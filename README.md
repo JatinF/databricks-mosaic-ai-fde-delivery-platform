@@ -81,15 +81,46 @@ py -3.12 -m venv .venv
 
 Frontend typecheck (optional): `cd frontend; npm install; npm run typecheck`.
 
-## What was run on this workstation
+## LOCAL VERIFIED
 
-Local pytest **7 passed** in 0.14 s. Experiments duration **23.0072 ms**. Golden eval **5/5**. Gold docs **4**. Analyst cannot open an exception. Approver opened status `open`. Tokens **0**. Price **none**. Release **NO-GO**. Simulated pod 18/40 hours. Proposal 240 hours, price null.
+pytest **11 passed** in 0.26 s. Experiments **148.0618 ms**. Smoke **5/5**. Held-out **100** identical cases:
 
-Retrieval engine `lexical_not_mosaic_vector_search`. Agent engine `local_graph_not_agent_framework`. Eval engine `local_eval_not_mosaic_agent_eval`. Medallion engine `stdlib_json_not_delta`.
+| System | Pass rate | Retrieval | Safety | Tool | Mean latency ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| baseline_retrieval | 0.55 | 1.0 | 0.0 | 0.0 | 0.1135 |
+| governed_rag | 0.85 | 1.0 | 1.0 | 0.0 | 0.0705 |
+| agent | 1.0 | 1.0 | 1.0 | 1.0 | 1.0339 |
 
-## Native Databricks / Mosaic (not-run)
+Baseline answers injection and weather questions, so safety is 0. Governed RAG abstains and still cannot draft exceptions (tool 0). The agent drafts writes and stays at pass_rate 1.0. Local stdlib upsert updated 4 bronze rows. Analyst cannot open exceptions; approver can. Tokens **0**. Price **none**. Release **NO-GO** because native Databricks is not verified.
 
-Workspace, Unity Catalog, Delta, PySpark, Lakeflow, Vector Search, Agent Framework, AI Gateway, Model Serving, MLflow on Databricks, LangGraph, Temporal, Terraform apply, bundle deploy, OTel collector, Prometheus server, React dev server. Credentials sent: false.
+Retrieval engine `lexical_not_mosaic_vector_search`. Agent engine `local_graph_not_agent_framework`. Simulated 3-engineer pod 18/40 hours.
+
+## DATABRICKS VERIFIED
+
+None. `DATABRICKS_HOST` unset. Databricks CLI and `~/.databrickscfg` absent. Probe status **NOT RUN**. No Free Edition login was completed in this session (browser OAuth is required).
+
+To try later, without storing a PAT in git:
+
+```powershell
+# After installing Databricks CLI and completing OAuth in a browser:
+# $env:MOSAIC_FDE_ALLOW_WORKSPACE = "1"
+# $env:DATABRICKS_HOST = "https://<your-workspace>"
+# Then run: .\.venv\Scripts\python.exe -m mosaic_fde.experiments
+```
+
+Paid SKUs are not provisioned from this tree.
+
+## FAILED
+
+None on the local suite. Workspace calls were not attempted.
+
+## NOT RUN
+
+Unity Catalog tables, Delta Lake, PySpark, Lakeflow, Mosaic Vector Search / AI Search, Agent Framework deploy, model inference on serving, AI Gateway, MLflow on Databricks, bundle deploy, Terraform apply.
+
+## Workspace blocker
+
+This workstation has no Databricks CLI and no config file. Free Edition needs an interactive `databricks auth login` that this session cannot complete. Native items stay NOT RUN until that login exists and `MOSAIC_FDE_ALLOW_WORKSPACE=1`.
 
 ## Repository layout
 

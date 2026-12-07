@@ -6,6 +6,7 @@ import os
 from collections.abc import Mapping
 
 from mosaic_fde import ENGAGEMENT, NOTICE
+from mosaic_fde.workspace import probe
 
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
@@ -25,9 +26,11 @@ def classify(value: str) -> str:
 
 def report(env: Mapping[str, str] | None = None) -> dict:
     source = os.environ if env is None else env
+    workspace = probe(source)
     return {
         "notice": NOTICE,
         "engagement": ENGAGEMENT,
+        "workspace_probe": workspace["status"],
         "databricks_workspace": classify(source.get("DATABRICKS_HOST", "")),
         "unity_catalog": "not-run",
         "delta_lake": "not-run",

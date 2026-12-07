@@ -17,6 +17,7 @@ jobs:
       - run: python -m pytest
       - run: python -m mosaic_fde.experiments
       - run: python scripts/reject_private_keys.py
+      - run: python -c "from mosaic_fde.workspace import probe; import json; print(json.dumps(probe()))"
 
   frontend:
     runs-on: ubuntu-latest

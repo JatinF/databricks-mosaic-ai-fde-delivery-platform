@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+workspace = ["databricks-sdk>=0.40"]
 
 [build-system]
 requires = ["setuptools>=69"]

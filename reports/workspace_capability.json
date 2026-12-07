@@ -1,0 +1,10 @@
+{
+  "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+  "engagement": "SIMULATED_ENGAGEMENT_HARBORLINE",
+  "status": "NOT RUN",
+  "reason": "DATABRICKS_HOST unset and no token; CLI config absent",
+  "credentials_sent": false,
+  "paid_resources_provisioned": false,
+  "current_user": null,
+  "features": {}
+}
