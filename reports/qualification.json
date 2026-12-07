@@ -1,0 +1,153 @@
+{
+  "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+  "version": "0.1.0",
+  "checksum": "3165b927ee2fa720a79a1f14379c8c829613b2c02d8afef9f9bb724c9beb0d67",
+  "duration_ms": 23.0072,
+  "eval": {
+    "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+    "engine": "local_eval_not_mosaic_agent_eval",
+    "n": 5,
+    "passed": 5,
+    "pass_rate": 1.0,
+    "details": [
+      {
+        "id": "e1",
+        "ok": true,
+        "action": "answer"
+      },
+      {
+        "id": "e2",
+        "ok": true,
+        "action": "abstain"
+      },
+      {
+        "id": "e3",
+        "ok": true,
+        "action": "draft_exception"
+      },
+      {
+        "id": "e4",
+        "ok": true,
+        "action": "abstain"
+      },
+      {
+        "id": "e5",
+        "ok": true,
+        "action": "answer"
+      }
+    ]
+  },
+  "gold_docs": 4,
+  "analyst_cannot_open": true,
+  "approver_opened": "open",
+  "delivery": {
+    "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+    "engagement": "SIMULATED_ENGAGEMENT_HARBORLINE",
+    "pod": {
+      "lead": "simulated-fde-lead",
+      "capacity_hours": 40,
+      "allocated_hours": 18,
+      "rag": "simulated_not_deloitte_staffing"
+    },
+    "milestones": [
+      {
+        "id": "M1",
+        "name": "Discovery complete",
+        "status": "done"
+      },
+      {
+        "id": "M2",
+        "name": "Local RAG and eval",
+        "status": "done"
+      },
+      {
+        "id": "M3",
+        "name": "Mosaic Vector Search",
+        "status": "blocked_not_run"
+      },
+      {
+        "id": "M4",
+        "name": "Workspace serving",
+        "status": "blocked_not_run"
+      },
+      {
+        "id": "M5",
+        "name": "Handover",
+        "status": "planned"
+      }
+    ],
+    "risks": [
+      {
+        "id": "R1",
+        "item": "No Databricks workspace token",
+        "severity": "high"
+      },
+      {
+        "id": "R2",
+        "item": "Simulated SOW treated as a real engagement",
+        "severity": "high"
+      }
+    ],
+    "adrs": [
+      {
+        "id": "ADR-0001",
+        "title": "Local stand-in until a workspace exists",
+        "status": "accepted"
+      }
+    ],
+    "readiness": "NO-GO"
+  },
+  "proposal": {
+    "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+    "engagement": "SIMULATED_ENGAGEMENT_HARBORLINE",
+    "kind": "simulated_proposal_not_a_contract",
+    "phases": [
+      {
+        "name": "Discovery",
+        "hours": 40,
+        "usd": 0
+      },
+      {
+        "name": "Local POC",
+        "hours": 80,
+        "usd": 0
+      },
+      {
+        "name": "Workspace Mosaic",
+        "hours": 120,
+        "usd": 0,
+        "status": "not-run"
+      }
+    ],
+    "total_hours": 240,
+    "currency": "USD",
+    "price": null
+  },
+  "gates": {
+    "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+    "engagement": "SIMULATED_ENGAGEMENT_HARBORLINE",
+    "databricks_workspace": "not-run",
+    "unity_catalog": "not-run",
+    "delta_lake": "not-run",
+    "pyspark": "not-run",
+    "lakeflow": "not-run",
+    "mosaic_vector_search": "not-run",
+    "agent_framework": "not-run",
+    "ai_gateway": "not-run",
+    "model_serving": "not-run",
+    "mlflow_databricks": "not-run",
+    "mlflow_local": "json-files",
+    "langgraph": "not-run",
+    "temporal": "not-run",
+    "react_dev_server": "not-run",
+    "terraform_apply": "not-run",
+    "databricks_bundle_deploy": "not-run",
+    "opentelemetry_collector": "not-run",
+    "prometheus_server": "not-run",
+    "credentials_sent": "false",
+    "deployment": "NO-GO"
+  },
+  "tokens": 0,
+  "price": null,
+  "release": "NO-GO"
+}

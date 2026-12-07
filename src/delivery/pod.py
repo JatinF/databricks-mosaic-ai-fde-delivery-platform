@@ -1,5 +1,3 @@
-"""Simulated FDE pod. Not a Deloitte staffing system."""
-
 from __future__ import annotations
 
 from mosaic_fde import ENGAGEMENT, NOTICE
@@ -17,6 +15,8 @@ RISKS = (
     {"id": "R2", "item": "Simulated SOW treated as a real engagement", "severity": "high"},
 )
 
+ADRS = ({"id": "ADR-0001", "title": "Local stand-in until a workspace exists", "status": "accepted"},)
+
 
 def snapshot() -> dict:
     return {
@@ -30,5 +30,6 @@ def snapshot() -> dict:
         },
         "milestones": list(MILESTONES),
         "risks": list(RISKS),
+        "adrs": list(ADRS),
         "readiness": "NO-GO",
     }

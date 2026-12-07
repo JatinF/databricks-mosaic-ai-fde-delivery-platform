@@ -2,7 +2,7 @@
   "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
   "version": "0.1.0",
   "checksum": "3165b927ee2fa720a79a1f14379c8c829613b2c02d8afef9f9bb724c9beb0d67",
-  "duration_ms": 28.116,
+  "duration_ms": 23.0072,
   "eval": {
     "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
     "engine": "local_eval_not_mosaic_agent_eval",
@@ -37,6 +37,7 @@
       }
     ]
   },
+  "gold_docs": 4,
   "analyst_cannot_open": true,
   "approver_opened": "open",
   "delivery": {
@@ -87,6 +88,13 @@
         "severity": "high"
       }
     ],
+    "adrs": [
+      {
+        "id": "ADR-0001",
+        "title": "Local stand-in until a workspace exists",
+        "status": "accepted"
+      }
+    ],
     "readiness": "NO-GO"
   },
   "proposal": {
@@ -120,12 +128,22 @@
     "engagement": "SIMULATED_ENGAGEMENT_HARBORLINE",
     "databricks_workspace": "not-run",
     "unity_catalog": "not-run",
+    "delta_lake": "not-run",
+    "pyspark": "not-run",
+    "lakeflow": "not-run",
     "mosaic_vector_search": "not-run",
     "agent_framework": "not-run",
     "ai_gateway": "not-run",
     "model_serving": "not-run",
     "mlflow_databricks": "not-run",
     "mlflow_local": "json-files",
+    "langgraph": "not-run",
+    "temporal": "not-run",
+    "react_dev_server": "not-run",
+    "terraform_apply": "not-run",
+    "databricks_bundle_deploy": "not-run",
+    "opentelemetry_collector": "not-run",
+    "prometheus_server": "not-run",
     "credentials_sent": "false",
     "deployment": "NO-GO"
   },

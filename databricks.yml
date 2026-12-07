@@ -1,0 +1,16 @@
+# Unapplied Databricks Asset Bundle. databricks bundle deploy is not-run.
+bundle:
+  name: mosaic-fde-harborline
+  uuid: 00000000-0000-4000-a000-000000000061
+
+workspace:
+  host: ""
+
+targets:
+  lab:
+    mode: development
+    default: true
+    resources:
+      jobs: {}
+
+# applied: false

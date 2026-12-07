@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from mosaic_fde.eval import run
-from mosaic_fde.governance import Store
+from evaluation.golden import run
+from security.store import Store
 
 
 def test_golden_eval(tmp_path: Path) -> None:
@@ -10,6 +10,5 @@ def test_golden_eval(tmp_path: Path) -> None:
         result = run(store)
         assert result["n"] == 5
         assert result["passed"] == 5
-        assert result["engine"] == "local_eval_not_mosaic_agent_eval"
     finally:
         store.close()

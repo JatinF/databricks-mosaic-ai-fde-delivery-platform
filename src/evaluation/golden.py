@@ -1,10 +1,8 @@
-"""Golden eval. Not Mosaic AI Agent Evaluation on a workspace."""
-
 from __future__ import annotations
 
+from agents.graph import handle
 from mosaic_fde import NOTICE
-from mosaic_fde.agent import handle
-from mosaic_fde.governance import Store, require_actor
+from security.store import Store, require_actor
 
 CASES = (
     {"id": "e1", "q": "How do I reset a lockout?", "expect": "POL-401"},
@@ -21,7 +19,6 @@ def run(store: Store) -> dict:
     details = []
     for case in CASES:
         out = handle(store, analyst, case["q"])
-        ok = False
         if case["expect"] == "abstain":
             ok = out["action"] == "abstain"
         elif case["expect"] == "draft":

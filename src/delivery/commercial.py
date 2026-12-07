@@ -1,5 +1,3 @@
-"""Simulated proposal numbers. Not a signed SOW."""
-
 from __future__ import annotations
 
 from mosaic_fde import ENGAGEMENT, NOTICE

@@ -4,15 +4,17 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
+from agents.graph import handle
+from delivery.commercial import estimate
+from delivery.pod import snapshot
 from mosaic_fde import NOTICE, __version__
-from mosaic_fde.agent import handle
-from mosaic_fde.commercial import estimate
-from mosaic_fde.delivery import snapshot
 from mosaic_fde.errors import LabError
 from mosaic_fde.gates import report
-from mosaic_fde.governance import Store, require_actor
+from mosaic_fde.observability import inc_ask, prometheus_text
+from security.store import Store, require_actor
 
 
 class AskIn(BaseModel):
@@ -42,6 +44,10 @@ def create_app(db_path: Path | None = None) -> FastAPI:
     def live() -> dict:
         return {"status": "live", "notice": NOTICE}
 
+    @app.get("/metrics")
+    def metrics() -> PlainTextResponse:
+        return PlainTextResponse(prometheus_text(), media_type="text/plain; version=0.0.4")
+
     @app.get("/api/v1/gates")
     def gates() -> dict:
         return report()
@@ -56,6 +62,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
 
     @app.post("/api/v1/ask")
     def ask(body: AskIn, request: Request) -> dict:
+        inc_ask()
         return handle(store, actor_from(request), body.question)
 
     @app.post("/api/v1/cases/{case_id}/open")

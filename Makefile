@@ -1,7 +1,7 @@
 .PHONY: test experiments
 
 test:
-	python -m pytest
+	py -3.12 -m pytest
 
 experiments:
-	python -m mosaic_fde.experiments
+	py -3.12 -m mosaic_fde.experiments

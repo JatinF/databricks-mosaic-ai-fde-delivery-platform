@@ -17,3 +17,16 @@ jobs:
       - run: python -m pytest
       - run: python -m mosaic_fde.experiments
       - run: python scripts/reject_private_keys.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+      - run: npm install
+      - run: npm run typecheck

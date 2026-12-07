@@ -26,7 +26,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 
 [tool.ruff]
 line-length = 120
@@ -34,6 +34,6 @@ target-version = "py312"
 
 [tool.mypy]
 python_version = "3.12"
-packages = ["mosaic_fde"]
+packages = ["mosaic_fde", "lakehouse", "vector_search", "agents", "tools", "model_gateway", "evaluation", "security", "delivery"]
 ignore_missing_imports = true
 disable_error_code = ["type-arg", "no-any-return", "no-untyped-def"]
