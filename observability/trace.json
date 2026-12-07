@@ -1,0 +1,38 @@
+{
+  "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+  "mlflow_databricks": "not-run",
+  "eval": {
+    "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+    "engine": "local_eval_not_mosaic_agent_eval",
+    "n": 5,
+    "passed": 5,
+    "pass_rate": 1.0,
+    "details": [
+      {
+        "id": "e1",
+        "ok": true,
+        "action": "answer"
+      },
+      {
+        "id": "e2",
+        "ok": true,
+        "action": "abstain"
+      },
+      {
+        "id": "e3",
+        "ok": true,
+        "action": "draft_exception"
+      },
+      {
+        "id": "e4",
+        "ok": true,
+        "action": "abstain"
+      },
+      {
+        "id": "e5",
+        "ok": true,
+        "action": "answer"
+      }
+    ]
+  }
+}
