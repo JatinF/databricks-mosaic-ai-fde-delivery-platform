@@ -1,0 +1,20 @@
+{
+  "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
+  "engagement": "SIMULATED_ENGAGEMENT_HARBORLINE",
+  "feature": "ai_gateway",
+  "status": "BLOCKED",
+  "executed": false,
+  "timestamp_utc": "2026-12-07T19:37:13+00:00",
+  "runtime": {
+    "lab_version": "0.1.0",
+    "workspace_runtime": null
+  },
+  "sanitized_resource_id": null,
+  "latency_ms": null,
+  "trace_id": null,
+  "failure": "DATABRICKS_HOST unset, DATABRICKS_TOKEN unset, Databricks CLI absent, ~/.databrickscfg missing, Azure CLI not logged in, GitHub Actions secrets empty",
+  "credentials_sent": false,
+  "paid_resources_provisioned": false,
+  "local_approver_gate": "LOCAL VERIFIED",
+  "unity_grants": "BLOCKED"
+}

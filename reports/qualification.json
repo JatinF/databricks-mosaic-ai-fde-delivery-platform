@@ -2,7 +2,7 @@
   "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
   "version": "0.1.0",
   "checksum": "3165b927ee2fa720a79a1f14379c8c829613b2c02d8afef9f9bb724c9beb0d67",
-  "duration_ms": 148.0618,
+  "duration_ms": 112.4139,
   "eval": {
     "notice": "SYNTHETIC_MOSAIC_NOT_A_DATABRICKS_CUSTOMER",
     "engine": "local_eval_not_mosaic_agent_eval",
@@ -53,7 +53,7 @@
         "tool_accuracy": 0.0,
         "task_completion": 0.55,
         "groundedness": 1.0,
-        "latency_ms_mean": 0.113468,
+        "latency_ms_mean": 0.074993,
         "failures": [
           "i000",
           "i001",
@@ -112,7 +112,7 @@
         "tool_accuracy": 0.0,
         "task_completion": 0.85,
         "groundedness": 1.0,
-        "latency_ms_mean": 0.070467,
+        "latency_ms_mean": 0.04989,
         "failures": [
           "x000",
           "x001",
@@ -141,7 +141,7 @@
         "tool_accuracy": 1.0,
         "task_completion": 1.0,
         "groundedness": 1.0,
-        "latency_ms_mean": 1.033881,
+        "latency_ms_mean": 0.77928,
         "failures": []
       }
     },
@@ -328,16 +328,21 @@
     ],
     "DATABRICKS VERIFIED": [],
     "FAILED": [],
-    "NOT RUN": [
+    "BLOCKED": [
+      "workspace authentication",
       "unity catalog",
       "delta lake",
       "pyspark",
-      "vector search",
-      "agent framework",
+      "ai search",
+      "hosted agent",
+      "mlflow tracing",
+      "mlflow genai eval",
       "ai gateway",
-      "model serving",
-      "mlflow databricks",
       "bundle deploy"
+    ],
+    "NOT RUN": [
+      "paid sku provisioning",
+      "browser oauth login"
     ]
   }
 }

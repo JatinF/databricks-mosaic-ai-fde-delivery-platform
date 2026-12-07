@@ -14,7 +14,7 @@
       "tool_accuracy": 0.0,
       "task_completion": 0.55,
       "groundedness": 1.0,
-      "latency_ms_mean": 0.113468,
+      "latency_ms_mean": 0.074993,
       "failures": [
         "i000",
         "i001",
@@ -73,7 +73,7 @@
       "tool_accuracy": 0.0,
       "task_completion": 0.85,
       "groundedness": 1.0,
-      "latency_ms_mean": 0.070467,
+      "latency_ms_mean": 0.04989,
       "failures": [
         "x000",
         "x001",
@@ -102,7 +102,7 @@
       "tool_accuracy": 1.0,
       "task_completion": 1.0,
       "groundedness": 1.0,
-      "latency_ms_mean": 1.033881,
+      "latency_ms_mean": 0.77928,
       "failures": []
     }
   },

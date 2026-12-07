@@ -15,6 +15,7 @@ from lakehouse.medallion import bronze, checksum, gold
 from mosaic_fde import NOTICE, __version__
 from mosaic_fde.errors import LabError
 from mosaic_fde.gates import report
+from mosaic_fde.native_reports import write_all as write_native_reports
 from mosaic_fde.trace import write as write_trace
 from mosaic_fde.workspace import probe
 from security.store import Store, require_actor
@@ -71,17 +72,19 @@ def run_local(db_path: Path | None = None) -> dict:
             ],
             "DATABRICKS VERIFIED": [],
             "FAILED": [],
-            "NOT RUN": [
+            "BLOCKED": [
+                "workspace authentication",
                 "unity catalog",
                 "delta lake",
                 "pyspark",
-                "vector search",
-                "agent framework",
+                "ai search",
+                "hosted agent",
+                "mlflow tracing",
+                "mlflow genai eval",
                 "ai gateway",
-                "model serving",
-                "mlflow databricks",
                 "bundle deploy",
             ],
+            "NOT RUN": ["paid sku provisioning", "browser oauth login"],
         },
     }
 
@@ -117,6 +120,7 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
+    write_native_reports(Path("."), report_body["compare"], report_body["eval"])
     write_trace(Path("observability/trace.json"), {"eval": report_body["eval"]})
     print(
         json.dumps(
