@@ -13,47 +13,9 @@ Mosaic AI Vector Search, Agent Framework, AI Gateway, Model Serving, Unity Catal
 
 See [docs/architecture/architecture.md](docs/architecture/architecture.md).
 
-```mermaid
----
-config:
-  look: handDrawn
-  theme: neutral
----
-flowchart TB
-  sponsorNode[Simulated sponsor]
-  fdeNode[FDE pod]
-  analystNode[Analyst]
-  approverNode[Human approver]
-  apiNode[FastAPI 8774]
-  dashNode[React dashboard]
+![Harborline delivery: delivery pod and users, the FastAPI service, the measured agent path, and the Databricks services that need a workspace.](docs/diagrams/sketch-architecture.svg)
 
-  subgraph localBand[LOCAL measured]
-    lakeNode[JSON medallion]
-    ragNode[Lexical retrieval]
-    agentNode[Local tool graph]
-    evalNode[Golden eval]
-    storeNode[SQLite approvals]
-  end
-
-  subgraph mosaicBand[Mosaic and cloud not-run]
-    vsNode[Vector Search]
-    afNode[Agent Framework]
-    gwNode[AI Gateway]
-    serveNode[Model Serving]
-    ucNode[Unity Catalog]
-    tfNode[Terraform apply]
-  end
-
-  sponsorNode --> fdeNode --> lakeNode
-  analystNode --> apiNode --> agentNode
-  dashNode -.->|dev server not-run| apiNode
-  approverNode --> apiNode
-  agentNode --> ragNode
-  agentNode --> storeNode
-  storeNode -->|pending_approval| approverNode
-  evalNode --> agentNode
-  mosaicBand -.->|no workspace token| apiNode
-```
+![One request through the local tool graph: route, retrieve, abstain, answer, or draft an exception for the approver.](docs/diagrams/sketch-agent-request.svg)
 
 ## Stack (honesty)
 
